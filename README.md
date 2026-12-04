@@ -14,7 +14,6 @@ assets/
   cinzel-600.woff2
   CINZEL-LICENSE.txt
   logo.webp
-  og-image.jpg
   product-details.webp
 .nojekyll
 ```
@@ -47,8 +46,6 @@ const CONFIG = {
   timeoutMs: 3000,
 };
 ```
-
-Also update the Open Graph image URL (`og:image`) in `index.html` to an absolute URL after the Pages address is known.
 
 ### Health endpoint
 
