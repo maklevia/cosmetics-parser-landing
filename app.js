@@ -1,7 +1,7 @@
 const CONFIG = {
-  // Production values: replace both URLs with the public app URL.
-  appUrl: "https://app.example.com/",
-  healthUrl: "https://cosmetics-price-tracker.pavlop.dev/health",
+  // The app and API share one public domain; the API is mounted under /api.
+  appUrl: "https://cosmetics-price-tracker.pavlop.dev/",
+  healthUrl: "https://cosmetics-price-tracker.pavlop.dev/api/health",
   timeoutMs: 3000,
 };
 

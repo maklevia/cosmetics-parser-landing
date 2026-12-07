@@ -41,15 +41,15 @@ Edit the `CONFIG` block at the top of `app.js`:
 
 ```js
 const CONFIG = {
-  appUrl: "https://your-app.example.com/",
-  healthUrl: "https://your-app.example.com/health",
+  appUrl: "https://cosmetics-price-tracker.pavlop.dev/",
+  healthUrl: "https://cosmetics-price-tracker.pavlop.dev/api/health",
   timeoutMs: 3000,
 };
 ```
 
 ### Health endpoint
 
-`/health` is mounted before the credentialed CORS middleware and allows any origin. It exposes no data, just the status, and the rest of the API stays restricted to `FE_ORIGIN`.
+Inside the API, `/health` is mounted before the credentialed CORS middleware and allows any origin. It exposes no data, just the status, and the rest of the API stays restricted to `FE_ORIGIN`.
 
 The health endpoint returns:
 
@@ -57,7 +57,9 @@ The health endpoint returns:
 - `503 {"status":"unavailable"}` when the database is unreachable
 - `Cache-Control: no-store`, no authentication
 
-The health URL must be publicly reachable over **HTTPS**. GitHub Pages is HTTPS-only, so a plain `http://<server-ip>:3001/health` URL will be blocked by the browser as mixed content. Use the app domain behind the reverse proxy (for example `https://app.example.com/health`) or add a `/health` route to that proxy.
+The health URL must be publicly reachable over **HTTPS**. GitHub Pages is HTTPS-only, so a plain `http://<server-ip>:3001/health` URL will be blocked by the browser as mixed content. On the current deployment the API is mounted under `/api`, so the public URL is `https://cosmetics-price-tracker.pavlop.dev/api/health`.
+
+Do not point the check at `/health` on the app domain: that path is handled by the SPA fallback, returns `index.html` with a 200 status and has no CORS headers, so the browser blocks the cross-origin response and the card reports the demo as offline.
 
 ## Deployment
 
