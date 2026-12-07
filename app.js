@@ -1,7 +1,7 @@
 const CONFIG = {
   // Production values: replace both URLs with the public app URL.
   appUrl: "https://app.example.com/",
-  healthUrl: "https://app.example.com/health",
+  healthUrl: "https://cosmetics-price-tracker.pavlop.dev/health",
   timeoutMs: 3000,
 };
 
